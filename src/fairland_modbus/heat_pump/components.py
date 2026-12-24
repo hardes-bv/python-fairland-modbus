@@ -253,8 +253,8 @@ class Status(Component):
     def flow_switch_closed(self) -> bool | None:
         """Whether the water flow switch on DIN3 is closed, so water flows.
 
-        Unlike the E3 protection, it follows the water while the heat pump is
-        off. Seen on a Geco GEPAC08 with an MWH298-V3 board.
+        It follows the water, even while the heat pump is off. Seen on a Geco
+        GEPAC08 with an MWH298-V3 board.
         """
         return self._din_3
 
