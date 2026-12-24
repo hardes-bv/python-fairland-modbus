@@ -1,6 +1,6 @@
 [project]
 name = "fairland-modbus"
-version = "0.0.0"
+version = "0.1.1"
 description = "Manage inverter pumps, heat pumps & water treatment devices from Fairland Group"
 license = "Apache-2.0"
 license-files = ["LICEN[CS]E*"]
