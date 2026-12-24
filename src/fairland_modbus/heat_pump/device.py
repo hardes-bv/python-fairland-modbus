@@ -104,7 +104,10 @@ class FairlandHeatPump(Device):
     @property
     def function(self) -> Function | None:
         """The function the heat pump is in, counting a write not polled yet."""
-        return self._written_function or self.settings.function
+        # Function.AUTO is 0, so a truth test would drop it.
+        if self._written_function is not None:
+            return self._written_function
+        return self.settings.function
 
     @property
     def power(self) -> bool | None:

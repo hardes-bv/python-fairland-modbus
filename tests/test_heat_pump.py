@@ -213,6 +213,21 @@ async def test_a_bare_setpoint_follows_a_function_just_written(
     assert [(w.address, w.values) for w in writes] == [(0, [2]), (4, [110])]
 
 
+async def test_a_bare_setpoint_follows_the_automatic_function_just_written(
+    heat_pump: FairlandHeatPump, unit: MockModbusUnit
+) -> None:
+    """The automatic function counts before the next poll, though its value is 0."""
+    await heat_pump.async_update()
+    assert heat_pump.function is Function.HEATING
+    events = _writes(unit)
+
+    await heat_pump.async_set_function(Function.AUTO)
+    assert heat_pump.function is Function.AUTO
+    await heat_pump.async_set_target_temperature(20)
+
+    assert [(e.address, e.values) for e in events] == [(0, [0]), (2, [100])]
+
+
 async def test_a_poll_forgets_the_written_function(
     heat_pump: FairlandHeatPump, unit: MockModbusUnit
 ) -> None:
